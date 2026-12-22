@@ -73,6 +73,10 @@ class OrderCreateRequest(BaseModel):
 class DirectiveRequest(BaseModel):
     directive: str
 
+@app.get("/healthz")
+def healthz():
+    return {"status": "ok"}
+
 @app.post("/api/orders/initiate")
 def initiate_order(data: OrderCreateRequest):
     order_id = "HIVE-" + str(uuid.uuid4())[:8].upper()
@@ -85,7 +89,7 @@ def initiate_order(data: OrderCreateRequest):
         conn.commit()
         conn.close()
 
-        log_system_event("RevenueVault", f"Checkout initiated for {data.customer_email} - ${data.price}")
+        log_system_event("RevenueVault", f"Checkout initiated for {data.email} - ${data.price}")
         target_url = PAYPAL_LINKS.get(data.price, PAYPAL_LINKS["40.00"])
 
         return {
