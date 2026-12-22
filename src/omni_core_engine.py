@@ -254,4 +254,4 @@ def render_control_panel():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("omni_core_engine:app", host="0.0.0.0", port=10000, reload=False)
+    uvicorn.run("omni_core_engine:app", host="0.0.0.0", port=int(os.environ.get("PORT", "10000")), reload=False)
